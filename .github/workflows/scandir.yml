@@ -31,11 +31,15 @@ jobs:
 
     - name: Verify check
       run: |
-        expect="testfiles/scandir/run[[:space:]]me.bash"
+        expect1="testfiles/scandir/run[[:space:]]me.bash"
+        expect2="testfiles/scandir/exec"
         notexpect="testfiles/test.bash"
 
-        if [[ ! "${{ steps.one.outputs.files }}" =~ $expect ]];then
-          echo "::error:: Expected file $expect not found in ${{ steps.one.outputs.files }}"
+        if [[ ! "${{ steps.one.outputs.files }}" =~ $expect1 ]];then
+          echo "::error:: Expected file $expect1 not found in ${{ steps.one.outputs.files }}"
+          exit 1
+        elif [[ ! "${{ steps.one.outputs.files }}" =~ $expect2 ]];then
+          echo "::error:: Expected file $expect2 not found in ${{ steps.one.outputs.files }}"
           exit 1
         elif [[ "${{ steps.one.outputs.files }}" =~ $notexpect ]];then
           echo "::error:: Expected file $notexpect found in ${{ steps.one.outputs.files }}"
